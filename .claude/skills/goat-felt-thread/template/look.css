@@ -1,0 +1,125 @@
+@font-face { font-family: "Alegreya Sans"; src: url("fonts/AlegreyaSans-Medium.ttf"); font-weight: 500; }
+@font-face { font-family: "Alegreya Sans"; src: url("fonts/AlegreyaSans-Bold.ttf"); font-weight: 700; }
+@font-face { font-family: "Alegreya Sans"; src: url("fonts/AlegreyaSans-ExtraBold.ttf"); font-weight: 800; }
+@font-face { font-family: "Alegreya"; src: url("fonts/Alegreya%5Bwght%5D.ttf"); font-weight: 400 900; }
+
+/* Felt Thread: dark grey felt under every graphic (each frame mode's panel, the cutaway over the face, a split's soft
+   seam), made in look.js from PLAN.felt, the nap of the same fibres over the footage, and plain white captions. The
+   tokens are look.mjs's PALETTE (felt-thread.test.mjs checks them), so scenes read the felt's own colours. */
+:root {
+  --felt: #55504A; --felt-hi: #605A54; --patch: #46423D; --patch-key: #3B3733;
+  --thread: #D04A3C; --thread-hi: #EE9A86; --thread-lo: #1E0B09; --tack: #8C847A;
+  --ink: #F4EFE6; --muted: #DCD5C9;
+  --felt-img: none; --nap-img: none; --fibre-img: none; /* look.js draws them */
+}
+/* sized to the plan's format by look.js (1080x1920 or 1920x1080): buildProject fills {{W}}/{{H}} in index.html only */
+html, body { margin: 0; overflow: hidden; background: #000; }
+#root { position: relative; overflow: hidden; }
+/* frames() moves and clips #footage, a W x H box at 0,0: the <video> fills it, and the nap lies over it at low
+   strength, so the footage and the felt read as one cloth */
+#footage { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+#bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+#nap { position: absolute; inset: 0; background: var(--nap-img); mix-blend-mode: overlay; opacity: .18; }
+
+/* the felt: one W x H cloth, each piece showing it at its own place in the frame (look.js sets background-position),
+   so a panel, its seam and the cutaway line up */
+.f-panel, #cut, .ft-seam { background: var(--felt) var(--felt-img) no-repeat; }
+#cut { position: absolute; inset: 0; opacity: 0; }
+/* a split's seam: the felt thins into the footage past the stage's edge, over a shade (.5 at the edge) that keeps
+   the caption on it readable; across in 16:9, where the felt is on the left. Both fade on one smoothstep curve, flat
+   at each end: a straight ramp leaves a bright line where it stops, plain to see on a light wall */
+:root { --fade: #000, rgba(0, 0, 0, .96) 12.5%, rgba(0, 0, 0, .84) 25%, rgba(0, 0, 0, .65) 37.5%, rgba(0, 0, 0, .5) 50%,
+  rgba(0, 0, 0, .35) 62.5%, rgba(0, 0, 0, .16) 75%, rgba(0, 0, 0, .04) 87.5%, transparent; }
+.ft-seam, .ft-shade { -webkit-mask-image: linear-gradient(to bottom, var(--fade)); mask-image: linear-gradient(to bottom, var(--fade)); }
+.ft-shade { background: rgba(30, 22, 17, .5); }
+[data-resolution="landscape"] :is(.ft-seam, .ft-shade) {
+  -webkit-mask-image: linear-gradient(to right, var(--fade)); mask-image: linear-gradient(to right, var(--fade)); }
+#visuals, #captions { position: absolute; inset: 0; }
+#thread { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+
+/* every part's text: Alegreya Sans in the light ink (each style's weight is set below); before .v-caption, whose white
+   wins */
+.v { font-family: "Alegreya Sans", sans-serif; color: var(--ink); }
+
+/* captions: plain white, no highlight and no pop (Saagii's rule), a soft warm shadow only, so they read on the felt
+   and over the footage */
+.v-caption { font-family: "Alegreya Sans", sans-serif; font-weight: 700; color: #FFFFFF;
+  text-shadow: 0 1px 2px rgba(20, 14, 10, .5), 0 3px 18px rgba(20, 14, 10, .45); }
+
+/* the thread (look.js): each stitch a wool strand with its shadow and the light on its twist (tacking has no twist),
+   loose strands the same. A sewn part's own stroke is hidden, and a ring's or a map's is 0 wide so the core keeps its
+   viewBox at the box, where the stitches are drawn. */
+.ft-sewn > svg > path { visibility: hidden; }
+.v-ring path, .v-map path { stroke-width: 0; }
+.ft-layer { position: absolute; left: 0; top: 0; overflow: visible; }
+.ft-sh { stroke: rgba(30, 11, 9, .5); stroke-linecap: round; fill: none; }
+.ft-sd { stroke: var(--thread); stroke-linecap: round; fill: none; }
+.ft-tack .ft-sd { stroke: var(--tack); }
+.ft-cr { stroke: var(--thread-hi); opacity: .7; fill: none; }
+/* a stitch's twist: short light ridges across the strand (3 dashes along it read as holes in a pill at 10 px) */
+.ft-st .ft-cr { stroke-dasharray: 2 3; opacity: .45; }
+.ft-loose .ft-cr { stroke-linecap: round; }
+
+/* ---- Every recipe in felt (Task 4). Text at each style's own weight, the one Node measured every row at, so emphasis
+   is the light ink or the red thread, never a heavier weight or tracking (Rulings P8, P15); no word is red: the red
+   is the thread's. */
+.v-value, .v-title { font-weight: 800; }
+.v-label { font-weight: 700; }
+.v-small { font-weight: 500; color: var(--muted); }
+.v-text em, .v-key { color: var(--ink); font-style: normal; }
+/* a starred word with no sewn underline (its mark) gets the red thread under it */
+.v-text em:not(:has(.v-under)) { text-decoration: underline .1em var(--thread); text-underline-offset: .15em; }
+.v-hit { text-decoration: underline .1em var(--thread); text-underline-offset: .15em; }
+/* the site set apart from its muted "SOURCE ·" in the light ink; a unit quieter than its number */
+.v-site { color: var(--ink); }
+.v-unit { color: var(--muted); }
+.v-test { color: var(--muted); letter-spacing: .08em; } /* the TEST DATA tag: its band is the stage's width, not measured */
+/* a number's digits and separators in Alegreya 700, its letters (a unit) in the sans its style measures (Ruling P16):
+   this face has only those characters, so the rest falls through to Alegreya Sans at the row's own weight */
+@font-face { font-family: "Felt Num"; src: url("fonts/Alegreya%5Bwght%5D.ttf"); font-weight: 400 900;
+  unicode-range: U+0020, U+002C, U+002E, U+0030-0039, U+00A0, U+2009, U+202F; }
+.ft-num { font-family: "Felt Num", "Alegreya Sans", sans-serif; font-variation-settings: "wght" 700; font-style: normal; }
+/* a letter unit and the space before it (look.mjs's .ft-unit span, or a stat's .v-unit) in the sans (ruling T4-f) */
+.ft-num :is(.ft-unit, .v-unit) { font-family: "Alegreya Sans", sans-serif; }
+
+/* felt patches: each panel a raised piece of felt (the fibres over its own grey); the key cell darker, its border
+   sewn (thread.mjs) */
+.v-frame { background: var(--patch) var(--fibre-img); border-radius: 18px;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, .25), 0 10px 24px rgba(10, 8, 6, .35); }
+.v-cell.v-key { background-color: var(--patch-key); }
+.v-window { border-radius: 22px; overflow: hidden; }
+.v-chrome { background: rgba(20, 17, 14, .25); }
+.v-chrome i { background: var(--tack); }
+.v-field { background-color: var(--patch-key); border-radius: 14px; box-shadow: inset 0 2px 6px rgba(0, 0, 0, .35); }
+.v-button { background-color: var(--patch-key); border-radius: 999px; border: 3px dashed var(--thread); box-shadow: none; }
+.v-message { border-radius: 28px; }
+.v-reply { background-color: var(--patch-key); border-radius: 28px; }
+.v-caret { background: var(--thread); }
+.v-image { border-radius: 14px; box-shadow: 0 0 0 10px var(--patch), 0 12px 30px rgba(10, 8, 6, .4); }
+.v-cursor path { fill: var(--ink); stroke: var(--patch); stroke-width: 3px; }
+/* a key branch node: a darker pill, its words underlined in the red thread as .v-hit's are (ruling F-3: a stitch
+   round the node's own box crossed its letters once they were fitted small) */
+.v-node.v-key { background: var(--patch-key); border-radius: 999px; text-decoration: underline .1em var(--thread); text-underline-offset: .15em; }
+
+/* sewn, so only their thread shows: bars, a stat's track and fill, an underline. A fill too narrow for satin keeps a
+   plain red fill. A link's line the core keeps (too short to sew) is red thread. */
+.v-bar, .v-under { background: none; }
+.v-across:not(.ft-sewn) { background: var(--thread); }
+.v-link-line:not(.ft-sewn) path { stroke: var(--thread); stroke-width: 8px; }
+.ft-satin line { stroke-linecap: butt; }
+/* the underline's box, where the core wipes it on, is where its stitches lie (an em's .14 to .04 under the words), so
+   the wipe's clip never cuts one */
+.v-under { bottom: -.14em; height: .1em; }
+.ft-u { position: absolute; top: 0; bottom: 0; border-radius: .05em;
+  background: linear-gradient(var(--thread-lo), var(--thread) 30%, var(--thread-hi) 50%, var(--thread) 70%, var(--thread-lo)); }
+
+/* the details: French knots (a stat's end, a link's dot, a crowd's dots, a cell's pip), a source's rule in satin, a
+   step's badge a stitched disc. Each keeps the box the core set (Ruling P9); a pip is 10 of its 12 px by scale. */
+.v-cap, .v-dot { background: radial-gradient(circle at 35% 35%, var(--thread-hi), var(--thread) 55%, var(--thread-lo));
+  box-shadow: 1px 2px 0 rgba(20, 10, 8, .45); }
+.v-pip { background: var(--tack); transform: scale(.83); box-shadow: 1px 2px 0 rgba(20, 10, 8, .45); }
+.v-key > .v-pip { background: var(--thread); }
+.v-crowd { color: var(--tack); filter: drop-shadow(1px 2px 0 rgba(20, 10, 8, .45)); }
+.v-crowd.v-key { color: var(--thread); }
+.v-rule { background: repeating-linear-gradient(160deg, var(--thread) 0 6px, var(--thread-lo) 6px 7px); }
+.v-badge { background: var(--patch-key); border: 3px dashed var(--thread); }
