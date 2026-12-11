@@ -1,42 +1,44 @@
 # GOAT Studio
 
-Уран бот таны клипийг GOAT-ийн 15 загвараар эдитлүүлж, анимэйшн хийлгэдэг өрөө. Ажлыг таны өөрийн Claude
+GOAT Creator бот таны клипийг GOAT-ийн 15 загвараар эдитлүүлж, анимэйшн хийлгэдэг өрөө. Ажлыг таны өөрийн Claude
 аккаунт дээрх cloud session хийнэ. Таны компьютер асаалттай байх шаардлагагүй.
 
 ```
-Та → Уран (Grok) → GOAT Studio (Claude, cloud) → видео → Уран → Та
+Та → GOAT Creator (Grok) → GOAT Studio (Claude, cloud) → видео → GOAT Creator → Та
 ```
 
-1. Та Уран-д клипийнхээ линк, хэлсэн үгээ, ямар загвар хүсэж байгаагаа хэлнэ.
-2. Уран ажлыг энэ repo-ийн routine руу илгээж, ажиллаж байгаа линкийг танд өгнө.
+1. Та GOAT Creator-т клипийнхээ линк, хэлсэн үгээ, ямар загвар хүсэж байгаагаа хэлнэ.
+2. GOAT Creator ажлыг энэ repo-ийн routine руу илгээж, ажиллаж байгаа линкийг танд өгнө.
 3. Claude клипийг татаж, загварын skill-ээр эдитлэж, видеог `renders` branch дээр хадгална.
-4. Дуусахаар Уран танд видеоны линкийг илгээнэ.
+4. Дуусахаар GOAT Creator танд видеоны линкийг илгээнэ.
 
 ## Тохиргоо (setup call дээр хамт хийнэ)
 
-Хэрэгтэй: Claude Pro эсвэл Max, GitHub аккаунт, Grok Bot дээрх Уран.
+Хэрэгтэй: Claude Pro эсвэл Max, GitHub аккаунт, Grok Bot дээрх GOAT Creator.
 
 1. **Repo.** Энэ хуудасны дээд талын **Use this template** → **Create a new repository** → **Private**.
 2. **Claude ↔ GitHub.** claude.ai/code дээр GitHub-аа холбож, Claude GitHub App-ийг шинэ repo дээрээ суулгана.
-3. **Уран дээр routine.** Grok дээр Уран → шинэ routine **GOAT Studio**, trigger нь **webhook**. Заавар нь
-   `grok/uran.md` дотор. Webhook URL болон key-г хуулж авна.
+3. **GOAT Creator дээр routine.** Grok дээр GOAT Creator → шинэ routine **GOAT Studio**, trigger нь **webhook**. Заавар нь
+   `grok/goat-creator.md` дотор. Webhook URL болон key-г хуулж авна.
 4. **Cloud environment.** claude.ai/code → environment → **New**:
    - Name: `GOAT Studio`
    - Network access: **Full**
    - Setup script: `SETUP_SCRIPT.sh` доторх бүх мөр
    - Environment variables:
      ```
-     URAN_WEBHOOK_URL=<3-р алхмын URL>
-     URAN_WEBHOOK_KEY=<3-р алхмын key>
+     CREATOR_WEBHOOK_URL=<3-р алхмын URL>
+     CREATOR_WEBHOOK_KEY=<3-р алхмын key>
      BASH_DEFAULT_TIMEOUT_MS=600000
      BASH_MAX_TIMEOUT_MS=1800000
      ```
 5. **Routine.** claude.ai/code/routines → **New routine**: энэ repo, `GOAT Studio` environment, prompt нь
    `ROUTINE_PROMPT.md`-ийн зураасны доорх текст. Trigger → **API** → Fire URL болон token-ийг хуулна. Token-ийг
-   ганц л удаа харуулдаг тул шууд хадгална.
-6. **Уран-д skill.** `grok/goat-studio/` skill-ийг Grok-д нэмээд, Уран-д "GOAT Studio-гоо тохируул" гэж хэлж Fire
-   URL, token-оо өгнө. `grok/uran.md`-ийн 1-р хэсгийг Уран-ы заавар дээр нэмнэ.
-7. **Туршилт.** Routine дээр **Run now** дарна. Claude туршилтын анимэйшн хийж, Уран танд линк илгээх ёстой.
+   ганц л удаа харуулдаг тул шууд хадгална. **Connectors-ийг бүгдийг нь хасна** (Gmail, Drive гэх мэт): Claude
+   тэдгээрийг routine-д автоматаар нэмдэг, харин studio-д хэрэггүй бөгөөд гаднаас ирсэн хүсэлт тэдгээрт хүрэх ёсгүй.
+6. **GOAT Creator-ын заавар.** `grok/goat-creator.md`-ийн 1-р хэсгийг GOAT Creator-ын Instructions-д бүтнээр нь
+   тавина. Skill нэмэх хэрэггүй: GOAT Creator skill-ээ энэ repo-оос уншина. Дараа нь GOAT Creator-т "GOAT Studio-гоо
+   тохируул" гэж хэлээд Fire URL, token-оо өгнө.
+7. **Туршилт.** Routine дээр **Run now** дарна. Claude туршилтын анимэйшн хийж, GOAT Creator танд линк илгээх ёстой.
 
 ## Анхаарах зүйл
 
@@ -54,6 +56,6 @@
 | `SETUP_SCRIPT.sh` | Environment-ийн setup script (ffmpeg гэх мэт) |
 | `.claude/skills/` | 15 видео загвар + анимэйшн |
 | `tools/deliver.sh` | Видеог `renders` branch руу хийж линкийг нь гаргана |
-| `tools/notify.sh` | Уран-д дууслаа гэж мэдэгдэнэ |
+| `tools/notify.sh` | GOAT Creator-т дууслаа гэж мэдэгдэнэ |
 | `tools/sync-skills.sh` | Загваруудыг шинэ хувилбараар нь шинэчилнэ |
-| `grok/` | Уран-д нэмэх skill, заавар, routine |
+| `grok/` | GOAT Creator-т нэмэх skill, заавар, routine |
