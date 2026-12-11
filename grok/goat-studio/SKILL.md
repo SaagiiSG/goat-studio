@@ -25,9 +25,12 @@ Never show the token in the chat after saving it.
 
 Ask only for what's missing, all in one message, in Mongolian:
 
-- **Edit or animation?** An edit uses their clips; an animation needs no camera, only a script (and a voice memo
-  if they want their voice).
+- **Edit, custom or animation?** An edit uses their clips in one of the looks below; a custom edit uses their
+  clips in a style none of the looks has; an animation needs no camera, only a script (and a voice memo if they
+  want their voice).
 - **The look** (edits): pick from the list below, or let the studio pick from their notes.
+- **The style** (custom): a link to a reel they like (Instagram, TikTok, Drive) or the style in their words. If
+  the studio can't match it, it falls back to the look that fits best.
 - **Clip links:** Google Drive or Dropbox, shared as "Anyone with the link". Files sent in this chat don't reach
   the studio, so ask for a link.
 - **The exact words** they say in the clip (or the animation script). Mongolian captions come from this.
@@ -52,12 +55,14 @@ Ask only for what's missing, all in one message, in Mongolian:
 | Ховилтой хана (Fluted Studio) | goat-fluted-studio |
 | Анимэйшн (Animation) | goat-animation |
 
+Custom edit: `"type":"custom"`, leave `look` empty, put the reel link in `reference` and the style in `notes`.
+
 ## 2. Send it
 
 Make a short job id (letters, digits, `-`), then send the job as one JSON string inside `text`:
 
 ```sh
-sh /workspace/goat-studio/send.sh '{"text":"{\"id\":\"reel-1\",\"type\":\"edit\",\"look\":\"goat-felt-thread\",\"clips\":[\"https://drive.google.com/...\"],\"voice\":\"\",\"script\":\"...\",\"notes\":\"...\",\"size\":\"9:16\",\"language\":\"mn\"}"}'
+sh /workspace/goat-studio/send.sh '{"text":"{\"id\":\"reel-1\",\"type\":\"edit\",\"look\":\"goat-felt-thread\",\"clips\":[\"https://drive.google.com/...\"],\"voice\":\"\",\"reference\":\"\",\"script\":\"...\",\"notes\":\"...\",\"size\":\"9:16\",\"language\":\"mn\"}"}'
 ```
 
 It prints `200` and a `claude_code_session_url`. Tell the member it has started and give them that link: they can

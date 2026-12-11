@@ -54,7 +54,7 @@ GOAT Creator бот таны клипийг GOAT-ийн 15 загвараар э
 | `CLAUDE.md` | Cloud session-д өгөх ажлын дүрэм |
 | `ROUTINE_PROMPT.md` | Routine-ийн prompt |
 | `SETUP_SCRIPT.sh` | Environment-ийн setup script (ffmpeg гэх мэт) |
-| `.claude/skills/` | 15 видео загвар + анимэйшн |
+| `.claude/skills/` | 15 видео загвар, анимэйшн, HyperFrames (загваруудад байхгүй стиль, жишээ reel-ээр эдитлэх) |
 | `tools/deliver.sh` | Видеог `renders` branch руу хийж линкийг нь гаргана |
 | `tools/notify.sh` | GOAT Creator-т дууслаа гэж мэдэгдэнэ |
 | `tools/sync-skills.sh` | Загваруудыг шинэ хувилбараар нь шинэчилнэ |

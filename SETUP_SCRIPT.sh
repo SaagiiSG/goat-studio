@@ -4,4 +4,4 @@
 set -e
 apt-get update -qq
 apt-get install -y -qq ffmpeg cmake build-essential python3-pip >/dev/null
-pip install -q --break-system-packages gdown
+pip install -q --break-system-packages gdown yt-dlp

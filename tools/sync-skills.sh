@@ -18,3 +18,15 @@ for r in $REPOS; do
   v=$(sed -n 's/.*"version": *"\([^"]*\)".*/\1/p' "$TMP/$r/.claude-plugin/plugin.json" | head -1)
   echo "$r ${v:-?}"
 done
+
+# HyperFrames' own skills (Apache-2.0), for custom edits none of the looks cover. reverse-any-video and
+# style-sampling are left out: they need a paid HyperFrames Pro plan.
+HF="hyperframes hyperframes-cli hyperframes-registry media-use"
+git clone -q --depth 1 --filter=blob:none --sparse https://github.com/heygen-com/hyperframes.git "$TMP/hyperframes"
+git -C "$TMP/hyperframes" sparse-checkout set $(for s in $HF; do printf 'skills/%s ' "$s"; done)
+for s in $HF; do
+  rm -rf "$ROOT/.claude/skills/$s"
+  cp -R "$TMP/hyperframes/skills/$s" "$ROOT/.claude/skills/$s"
+  cp "$TMP/hyperframes/LICENSE" "$ROOT/.claude/skills/$s/LICENSE"
+done
+echo "heygen-com/hyperframes $(git -C "$TMP/hyperframes" rev-parse --short HEAD): $HF"
