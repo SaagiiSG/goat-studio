@@ -18,8 +18,14 @@ GOAT Creator бот таны клипийг GOAT-ийн 15 загвараар э
 
 1. **Repo.** Энэ хуудасны дээд талын **Use this template** → **Create a new repository** → **Private**.
 2. **Claude ↔ GitHub.** claude.ai/code дээр GitHub-аа холбож, Claude GitHub App-ийг шинэ repo дээрээ суулгана.
-3. **GOAT Creator дээр routine.** Grok дээр GOAT Creator → шинэ routine **GOAT Studio**, trigger нь **webhook**. Заавар нь
-   `grok/goat-creator.md` дотор. Webhook URL болон key-г хуулж авна.
+3. **GOAT Creator дээр routine.** GOAT Creator-т яг үүнийг илгээнэ:
+   ```
+   «GOAT Studio» нэртэй шинэ routine үүсгэ, trigger нь webhook. Зааврыг нь энэ файлын 2-р хэсгээс ав:
+   https://raw.githubusercontent.com/SaagiiSG/goat-studio/main/grok/goat-creator.md
+   Үүсгээд webhook URL болон key-г надад илгээ.
+   ```
+   Бот URL, key хоёрыг илгээнэ. 4-р алхамд хэрэгтэй тул хуулж авна. Бот зөвхөн "хадгаллаа" гээд URL өгөхгүй бол
+   routine үүсээгүй байна: дахин илгээнэ.
 4. **Cloud environment.** claude.ai/code → environment → **New**:
    - Name: `GOAT Studio`
    - Network access: **Full**
@@ -36,9 +42,18 @@ GOAT Creator бот таны клипийг GOAT-ийн 15 загвараар э
    ганц л удаа харуулдаг тул шууд хадгална. **Connectors-ийг бүгдийг нь хасна** (Gmail, Drive гэх мэт): Claude
    тэдгээрийг routine-д автоматаар нэмдэг, харин studio-д хэрэггүй бөгөөд гаднаас ирсэн хүсэлт тэдгээрт хүрэх ёсгүй.
 6. **GOAT Creator-ын заавар.** `grok/goat-creator.md`-ийн 1-р хэсгийг GOAT Creator-ын Instructions-д бүтнээр нь
-   тавина. Skill нэмэх хэрэггүй: GOAT Creator skill-ээ энэ repo-оос уншина. Дараа нь GOAT Creator-т "GOAT Studio-гоо
-   тохируул" гэж хэлээд Fire URL, token-оо өгнө.
-7. **Туршилт.** Routine дээр **Run now** дарна. Claude туршилтын анимэйшн хийж, GOAT Creator танд линк илгээх ёстой.
+   тавина. Skill нэмэх хэрэггүй: GOAT Creator skill-ээ энэ repo-оос уншина. Дараа нь GOAT Creator-т үүнийг илгээнэ:
+   ```
+   GOAT Studio-гоо тохируул.
+   Fire URL: <5-р алхмын URL>
+   Token: <5-р алхмын token>
+   ```
+7. **Туршилт, хоёр удаа.**
+   - Routine дээр **Run now** дарна. Claude туршилтын анимэйшн хийгээд GOAT Creator танд линк илгээх ёстой. Ингэж
+     Claude → GOAT Creator зам шалгагдана.
+   - GOAT Creator-т бичнэ: `Туршилтын анимэйшн хийлгээд өг: Wireframe, дуугүй, "GOAT Studio ажиллаж байна" гэсэн нэг
+     мөр.` GOAT Creator ажиллаж байгаа линк өгөөд, хэдэн минутын дараа видеог илгээх ёстой. Ингэж GOAT Creator →
+     Claude зам шалгагдана. Линк ирэхгүй бол Fire URL, token буруу хуулагдсан байх магадлалтай.
 
 ## Анхаарах зүйл
 

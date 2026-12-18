@@ -66,9 +66,13 @@ No fake reviews, fake timers, fake press or fear tactics in anything you write.
 
 ## 2. Make a routine on GOAT Creator
 
-1. New routine named **GOAT Studio**, trigger **webhook**. Copy its webhook URL and key: they go into the member's
-   Claude cloud environment as `CREATOR_WEBHOOK_URL` and `CREATOR_WEBHOOK_KEY`.
-2. Paste this as the routine's instruction:
+The member asks GOAT Creator for it in the chat (README step 3). GOAT Creator does it itself:
+
+1. Create a routine named exactly **GOAT Studio** with a **webhook** trigger. If one already exists, reuse it and
+   never make a second one.
+2. Send the member its webhook URL and key, once. They go into the member's Claude cloud environment as
+   `CREATOR_WEBHOOK_URL` and `CREATOR_WEBHOOK_KEY`.
+3. Use this as the routine's instruction:
 
 You receive JSON from the member's GOAT Studio: `{"type":"studio-result","id":"...","status":"done|error","video":"<link>","note":"..."}`.
 
